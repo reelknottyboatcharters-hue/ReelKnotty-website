@@ -228,7 +228,7 @@
   var form = document.getElementById('booking-form');
   if (!form) return;
 
-  var BASE = 850, WAGYU = 200, DEPOSIT = 200;
+  var BASE = 850, WAGYU = 200, EXTRA_STEAK = 75, DEPOSIT = 200;
   var SEASON_START = '2027-01-01', SEASON_END = '2027-12-31';
   var CLOSED_WEEKDAYS = [1, 2, 4]; // Mon, Tue, Thu — Rich teaches
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
@@ -238,11 +238,15 @@
   var dateInput = document.getElementById('bk-date');
   var guestsSel = document.getElementById('bk-guests');
   var wagyuBox = document.getElementById('bk-wagyu');
+  var extraRow = document.getElementById('bk-extra-row');
+  var extraSel = document.getElementById('bk-extra');
   var textBtn = document.getElementById('bk-text');
   var hint = document.getElementById('bk-hint');
   var sumDate = document.getElementById('sum-date');
   var sumGuests = document.getElementById('sum-guests');
   var sumWagyu = document.getElementById('sum-wagyu');
+  var sumExtraRow = document.getElementById('sum-extra-row');
+  var sumExtra = document.getElementById('sum-extra');
   var sumTotal = document.getElementById('sum-total');
   var sumDeposit = document.getElementById('sum-deposit');
   var grid = document.getElementById('cal-grid');
@@ -288,13 +292,18 @@
     return '';
   }
 
+  function extras() {
+    return wagyuBox.checked ? (parseInt(extraSel.value, 10) || 0) : 0;
+  }
+
   function buildMessage() {
     var lines = ["Hi Rich \u2014 I'd like to book a Reel Knotty Beach Charter."];
     lines.push('Date: ' + longDate(dateInput.value));
     var g = parseInt(guestsSel.value, 10);
     lines.push('Guests: ' + g);
-    if (wagyuBox.checked) lines.push('Wagyu package: Added (+$200)');
-    var total = BASE + (wagyuBox.checked ? WAGYU : 0);
+    if (wagyuBox.checked) lines.push('Wagyu Steak Package: Added (+$200)');
+    if (extras() > 0) lines.push('Extra wagyu steaks: ' + extras() + ' (+' + money(extras() * EXTRA_STEAK) + ')');
+    var total = BASE + (wagyuBox.checked ? WAGYU : 0) + extras() * EXTRA_STEAK;
     lines.push('Price: ' + money(total));
     lines.push('$200 deposit holds your date.');
     return lines.join('\n');
@@ -310,11 +319,14 @@
     var hasDate = !!dateInput.value;
     var g = parseInt(guestsSel.value, 10);
     var wagyu = wagyuBox.checked;
-    var total = BASE + (wagyu ? WAGYU : 0);
+    var total = BASE + (wagyu ? WAGYU : 0) + extras() * EXTRA_STEAK;
     var due = total - DEPOSIT;
+    extraRow.hidden = !wagyu;
     sumDate.textContent = hasDate ? longDate(dateInput.value) : 'Pick a date';
     sumGuests.textContent = g + (g === 1 ? ' person' : ' people');
     sumWagyu.textContent = wagyu ? 'Added (+$200)' : 'Not added';
+    sumExtraRow.hidden = extras() === 0;
+    sumExtra.textContent = extras() + ' (+' + money(extras() * EXTRA_STEAK) + ')';
     sumTotal.textContent = money(total);
     sumDeposit.textContent = '$200 deposit holds your date \u00b7 ' + money(due) + ' due at the charter';
     if (hasDate) {
@@ -449,6 +461,7 @@
   dateInput.addEventListener('change', onDateChange);
   guestsSel.addEventListener('change', update);
   wagyuBox.addEventListener('change', update);
+  extraSel.addEventListener('change', update);
   update();
   renderCalendar();
   loadTaken();

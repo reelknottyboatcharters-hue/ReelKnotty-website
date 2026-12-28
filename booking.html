@@ -47,7 +47,19 @@
     </div>
     <div class="wagyu-row">
       <input type="checkbox" id="bk-wagyu" name="wagyu">
-      <label for="bk-wagyu">Add the Wagyu Package — +$200<br><span class="wagyu-sub">Two wagyu steaks, prime rib or NY strip, grilled on the boat.</span></label>
+      <label for="bk-wagyu">Add the Wagyu Steak Package — +$200<br><span class="wagyu-sub">Four 8oz American wagyu steaks, grilled and sliced family-style for the group.</span></label>
+    </div>
+    <div id="bk-extra-row" hidden>
+      <label for="bk-extra">Extra 8oz American wagyu steaks — +$75 each</label>
+      <select id="bk-extra" name="extra-steaks">
+        <option value="0" selected>No extra steaks</option>
+        <option value="1">1 extra steak (+$75)</option>
+        <option value="2">2 extra steaks (+$150)</option>
+        <option value="3">3 extra steaks (+$225)</option>
+        <option value="4">4 extra steaks (+$300)</option>
+        <option value="5">5 extra steaks (+$375)</option>
+        <option value="6">6 extra steaks (+$450)</option>
+      </select>
     </div>
   </form>
 
@@ -71,7 +83,8 @@
   <div class="summary" id="booking-summary" aria-live="polite">
     <div class="summary-row"><span>Date</span><strong id="sum-date">Pick a date</strong></div>
     <div class="summary-row"><span>Guests</span><strong id="sum-guests">2 people</strong></div>
-    <div class="summary-row"><span>Wagyu package</span><strong id="sum-wagyu">Not added</strong></div>
+    <div class="summary-row"><span>Wagyu Steak Package</span><strong id="sum-wagyu">Not added</strong></div>
+    <div class="summary-row" id="sum-extra-row" hidden><span>Extra wagyu steaks</span><strong id="sum-extra"></strong></div>
     <div class="summary-row total"><span>TOTAL</span><strong id="sum-total">$850</strong></div>
     <p class="deposit" id="sum-deposit">$200 deposit holds your date · $650 due at the charter</p>
   </div>
@@ -90,7 +103,7 @@
         <button type="button" class="btn btn-primary rk-copy-btn" data-copy="646-261-6400">Copy number</button>
       </div>
     </div>
-    <p class="hint">Your $200 deposit holds your date. The balance — $650, or $850 with the Wagyu package — is due at the charter.</p>
+    <p class="hint">Your $200 deposit holds your date. The balance is due at the charter.</p>
   </section>
 
   <div class="cta-row booking-cta">
